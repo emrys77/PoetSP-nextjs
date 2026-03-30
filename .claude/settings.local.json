@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"https://cdn.contentful.com/spaces/uaq66zs7gfp8/entries?content_type=poem&select=fields.slug,fields.title&access_token=f3Exys-Il2Nn9uUjLgxplB7khUJs-YRwGB7VbZdWxu0\")",
+      "Bash(python3 -m json.tool)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

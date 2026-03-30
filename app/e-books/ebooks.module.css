@@ -1,0 +1,39 @@
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.book {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.cover {
+  flex-shrink: 0;
+  width: 160px;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.details h2 {
+  margin-top: 0;
+}
+
+.downloadLink {
+  font-style: italic;
+  color: #cc5500;
+  text-decoration: none;
+}
+
+.downloadLink:hover {
+  text-decoration: underline;
+}

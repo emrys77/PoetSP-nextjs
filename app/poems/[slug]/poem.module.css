@@ -1,0 +1,45 @@
+.poemWrapper {
+  padding-top: 1rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .poemWrapper {
+    padding-top: 2rem;
+  }
+}
+
+.poemHeader {
+  font-size: 1.75rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.poemContent {
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.poemContent p {
+  white-space: pre-wrap;
+  margin-bottom: 1.2rem;
+}
+
+.audioPlayer {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 2rem;
+}
+
+.poemImageWrap {
+  margin-bottom: 1.5rem;
+}
+
+.poemImageWrap img {
+  display: block;
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+}

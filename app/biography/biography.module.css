@@ -1,0 +1,31 @@
+.layout {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.imageColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 700px) {
+  .imageColumn {
+    margin-top: 0;
+  }
+}
+
+.imageColumn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

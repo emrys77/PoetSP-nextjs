@@ -9,6 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@contentful/rich-text-html-renderer": "^17.1.6",
+    "@contentful/rich-text-types": "^17.2.5",
+    "@vanilla-extract/css": "^1.20.1",
+    "@vanilla-extract/next-plugin": "^2.5.1",
+    "contentful": "^11.12.0",
     "next": "16.2.1",
     "react": "19.2.4",
     "react-dom": "19.2.4"
