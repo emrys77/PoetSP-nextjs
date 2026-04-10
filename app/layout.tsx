@@ -37,7 +37,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Nav />
         <main className="flex-1">
-          <div className="mx-auto w-full px-6 [@media(min-width:900px)]:max-w-[880px]">
+          <div className="mx-auto w-full px-6 pb-12 [@media(min-width:900px)]:max-w-[880px]">
             {children}
           </div>
         </main>

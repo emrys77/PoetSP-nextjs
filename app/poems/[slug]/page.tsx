@@ -1,6 +1,7 @@
 import { getPoemBySlug, getPoems, richTextToHtml, assetUrl, assetImageDimensions, assetIsAudio } from '@/lib/contentful';
 import { Asset } from 'contentful';
 import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import styles from './poem.module.css';
 
@@ -25,7 +26,10 @@ export default async function PoemPage({ params }: Props) {
 
   return (
     <article className={styles.poemWrapper}>
-      {title && <h1 className={styles.poemHeader}>{title as string}</h1>}
+      <div className={styles.titleRow}>
+        {title && <h1 className={styles.poemHeader}>{title as string}</h1>}
+        <Link href="/poems" className={styles.backLink}><span className={styles.backArrow}>←</span> <span className={styles.backLinkText}>All poems</span></Link>
+      </div>
       {dedication && <p><em>{dedication as string}</em></p>}
 
       {content && (

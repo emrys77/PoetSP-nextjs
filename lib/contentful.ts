@@ -1,6 +1,6 @@
 import { createClient, Asset, EntryFieldTypes, EntrySkeletonType } from 'contentful';
-import { documentToHtmlString } from '@contentful/rich-text-html-renderer';
-import { Document } from '@contentful/rich-text-types';
+import { documentToHtmlString, Options } from '@contentful/rich-text-html-renderer';
+import { Document, INLINES } from '@contentful/rich-text-types';
 
 const client = createClient({
   space: process.env.CONTENTFUL_SPACE_ID!,
@@ -73,8 +73,21 @@ export function assetIsAudio(asset: Asset): boolean {
   return file?.contentType?.startsWith('audio/') ?? false;
 }
 
+const richTextOptions: Options = {
+  renderNode: {
+    [INLINES.ASSET_HYPERLINK]: (node, next) => {
+      const asset = node.data?.target;
+      const file = asset?.fields?.file as { url?: string } | undefined;
+      const rawUrl = file?.url ?? '';
+      const url = rawUrl.startsWith('//') ? `https:${rawUrl}` : rawUrl;
+      const text = next(node.content) || 'You can download it here.';
+      return `<a href="${url}">${text}</a>`;
+    },
+  },
+};
+
 export function richTextToHtml(doc: unknown): string {
-  return documentToHtmlString(doc as Document);
+  return documentToHtmlString(doc as Document, richTextOptions);
 }
 
 // ── Fetchers ───────────────────────────────────────────────────────────────

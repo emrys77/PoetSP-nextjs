@@ -15,7 +15,7 @@ export default function Nav() {
         <ul className="flex justify-center gap-10 py-3">
           {links.map(({ href, label }) => (
             <li key={href}>
-              <Link href={href} className="hover:text-gray-300 transition-colors">
+              <Link href={href} className="hover:text-[#cc5500] transition-colors">
                 {label}
               </Link>
             </li>
